@@ -38,6 +38,9 @@ from huaweicloudsdkgeip.v3.region.geip_region import GeipRegion
 from huaweicloudsdkgeip.v3 import GeipClient
 from huaweicloudsdkims.v2.region.ims_region import ImsRegion
 from huaweicloudsdkims.v2 import ImsClient, ListImagesRequest
+from huaweicloudsdknat.v2.region.nat_region import NatRegion
+from huaweicloudsdknat.v2 import ListNatGatewaysRequest, NatClient, ListNatGatewaySnatRulesRequest, \
+    ListNatGatewayDnatRulesRequest
 
 log = logging.getLogger('custodian.huaweicloud.client')
 
@@ -153,11 +156,6 @@ class Session:
                 .with_credentials(credentials) \
                 .with_region(GeipRegion.value_of(self.region)) \
                 .build()
-        elif service == 'ims':
-            client = ImsClient.new_builder() \
-                .with_credentials(credentials) \
-                .with_region(ImsRegion.value_of(self.region)) \
-                .build()
 
         return client
 
@@ -180,5 +178,11 @@ class Session:
             request = ListListenersRequest()
         elif service == 'ims':
             request = ListImagesRequest()
+        elif service == 'nat_gateway':
+            request = ListNatGatewaysRequest()
+        elif service == 'nat_snat_rule':
+            request = ListNatGatewaySnatRulesRequest()
+        elif service == 'nat_dnat_rule':
+            request = ListNatGatewayDnatRulesRequest()
 
         return request

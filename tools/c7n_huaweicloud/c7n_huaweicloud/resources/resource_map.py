@@ -14,5 +14,8 @@ ResourceMap = {
     "huaweicloud.functiongraph": "c7n_huaweicloud.resources.functiongraph.function",
     "huaweicloud.elb.loadbalancer": "c7n_huaweicloud.resources.elb.Loadbalancer",
     "huaweicloud.ims": "c7n_huaweicloud.resources.ims.Ims",
-    "huaweicloud.elb.listener": "c7n_huaweicloud.resources.elb.Listener"
+    "huaweicloud.elb.listener": "c7n_huaweicloud.resources.elb.Listener",
+    "huaweicloud.nat-gateway": "c7n_huaweicloud.resources.nat.NatGateway",
+    "huaweicloud.nat-snat-rule": "c7n_huaweicloud.resources.nat.NatSnatRule",
+    "huaweicloud.nat-dnat-rule": "c7n_huaweicloud.resources.nat.NatDnatRule"
 }
